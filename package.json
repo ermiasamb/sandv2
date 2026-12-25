@@ -1,0 +1,20 @@
+{
+  "name": "field-service-management-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "qa:screenshots": "node scripts/capture-screenshots.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "laravel-vite-plugin": "2.0.1",
+    "playwright": "1.58.2",
+    "tailwindcss": "4.3.5",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "esbuild": "0.28.2"
+  }
+}
