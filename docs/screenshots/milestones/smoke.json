@@ -1,0 +1,429 @@
+{
+  "report": [
+    {
+      "panel": "admin",
+      "route": "",
+      "status": 200,
+      "title": "Operations overview - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/assets",
+      "status": 200,
+      "title": "Asset management - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/assets/create",
+      "status": 200,
+      "title": "Create Asset - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/assets/01a2ae36-9e4f-76d4-ad46-56c76edab27a",
+      "status": 200,
+      "title": "View Asset - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/assets/01a2ae36-9e4f-76d4-ad46-56c76edab27a/edit",
+      "status": 200,
+      "title": "Edit Asset - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/asset-movements",
+      "status": 200,
+      "title": "Asset Movements - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/clients",
+      "status": 200,
+      "title": "Clients - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/clients/create",
+      "status": 200,
+      "title": "Create Client - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/clients/01a2ae36-9c13-75ef-ad89-f9a937d93d30",
+      "status": 200,
+      "title": "View Client - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/sites",
+      "status": 200,
+      "title": "Outlets / sites - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/sites/create",
+      "status": 200,
+      "title": "Create Outlet - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/sites/01a2ae36-9c18-7200-afa0-5c7eee706722",
+      "status": 200,
+      "title": "View Outlet - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/client-areas",
+      "status": 200,
+      "title": "Client Areas - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/client-users",
+      "status": 200,
+      "title": "Client Users - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/asset-categories",
+      "status": 200,
+      "title": "Categories - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/asset-models",
+      "status": 200,
+      "title": "Equipment Models - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/users",
+      "status": 200,
+      "title": "Staff & Client Assignments - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/technicians",
+      "status": 200,
+      "title": "Technicians - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/assignments",
+      "status": 200,
+      "title": "Assignments - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/service-types",
+      "status": 200,
+      "title": "Service Types - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/service-requests",
+      "status": 200,
+      "title": "Service Requests - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/service-requests/create",
+      "status": 200,
+      "title": "Create Service Request - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/service-requests/01a2afa7-b564-7943-9ce4-881a3909434a",
+      "status": 200,
+      "title": "View Service Request - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/work-orders",
+      "status": 200,
+      "title": "Work Orders - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/work-orders/create",
+      "status": 200,
+      "title": "Create Work Order - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/work-orders/01a2afdb-8237-7c14-843f-69422af5b91a",
+      "status": 200,
+      "title": "View Work Order - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/service-plans",
+      "status": 200,
+      "title": "Service Plans - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/scheduler",
+      "status": 200,
+      "title": "Scheduler - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/conflicts",
+      "status": 200,
+      "title": "Conflict Queue - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/conflicts/01a2afdb-823c-79ca-accc-c6d60a4fc397",
+      "status": 200,
+      "title": "View Work Order Conflict - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/dispatch-board",
+      "status": 200,
+      "title": "Dispatch Board - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/verification-queue",
+      "status": 200,
+      "title": "Verification Queue - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/visits",
+      "status": 200,
+      "title": "Visits - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/visits/01a2afc7-ffc5-725e-90e1-c7d7b9901c41",
+      "status": 200,
+      "title": "View Visit - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/checklist-templates",
+      "status": 200,
+      "title": "Checklist Templates - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/reason-codes",
+      "status": 200,
+      "title": "Reason Codes - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/sla-rules",
+      "status": 200,
+      "title": "SLA Rules - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/price-rules",
+      "status": 200,
+      "title": "Price Rules - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/charges",
+      "status": 200,
+      "title": "Charges - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/invoices",
+      "status": 200,
+      "title": "Invoices - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/reports",
+      "status": 200,
+      "title": "Reports - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/archive",
+      "status": 200,
+      "title": "Archive - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/history-search",
+      "status": 200,
+      "title": "History Search - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/legacy-import",
+      "status": 200,
+      "title": "Legacy Import - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/audits",
+      "status": 200,
+      "title": "Audit Log - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "admin",
+      "route": "/roles-permissions",
+      "status": 200,
+      "title": "Roles Permissions - Field Service",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "",
+      "status": 200,
+      "title": "Client overview - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/assets",
+      "status": 200,
+      "title": "Assets - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/assets/01a2ae36-9e4f-76d4-ad46-56c76edab27a",
+      "status": 200,
+      "title": "View Asset - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/sites",
+      "status": 200,
+      "title": "Outlets / sites - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/sites/01a2ae36-9c18-7200-afa0-5c7eee706722",
+      "status": 200,
+      "title": "View Outlet - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/service-requests",
+      "status": 200,
+      "title": "Service Requests - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/service-requests/create",
+      "status": 200,
+      "title": "Create Service Request - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/service-requests/01a2afa7-b564-7943-9ce4-881a3909434a",
+      "status": 200,
+      "title": "View Service Request - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/work-orders",
+      "status": 200,
+      "title": "Work Order Tracking - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/work-orders/01a2afe4-af46-7fd7-85e2-070df05fba6a",
+      "status": 200,
+      "title": "View Work Order - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/reports",
+      "status": 200,
+      "title": "Reports - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/invoices",
+      "status": 200,
+      "title": "Invoices - Field Service | Client portal",
+      "errors": []
+    },
+    {
+      "panel": "portal",
+      "route": "/profile",
+      "status": 200,
+      "title": "Profile - Field Service | Client portal",
+      "errors": []
+    }
+  ],
+  "interactions": [
+    "Manual work-order preview warns for equivalent demand",
+    "Schedule preview action creates a visible batch",
+    "Conflict resolution submits through the UI and preserves audit history",
+    "Asset search and pagination controls are interactive"
+  ],
+  "failures": [
+    {
+      "interaction": "conflict workspace",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Resolve', exact: true })\n"
+    }
+  ]
+}

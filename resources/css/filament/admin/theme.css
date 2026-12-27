@@ -1,0 +1,7 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '../shared.css';
+
+@source '../../../../app/Filament/Admin';
+@source '../../../../resources/views/filament/admin';
+
+:root { --fs-sidebar: #101e35; --fs-sidebar-active: #17375b; --fs-accent: #1673d2; }

@@ -1,0 +1,386 @@
+openapi: 3.0.3
+info:
+  title: Field Service Management Platform API
+  version: 1.0.0
+  description: |
+    Versioned REST API for integrations and future mobile clients. Browser panels use sessions; API clients use Sanctum bearer tokens. Tokens have read/write abilities, but each operation still enforces role and organization/client/site scope. UUID aliases are accepted for write operations; numeric IDs remain compatible. Private evidence is downloaded through /api/v1/attachments/{uuid} with a bearer token, or /evidence/{uuid} with a staff browser session.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+paths:
+  /auth/token:
+    post:
+      security: []
+      summary: Issue a revocable Sanctum token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, device_name]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+                device_name: { type: string, maxLength: 100 }
+      responses:
+        '201': { description: Token and scoped user; store securely and never log the token }
+        '422': { description: Invalid credentials, inactive or unscoped user }
+        '429': { description: Token issuance rate limit (6 per minute) }
+    delete:
+      summary: Revoke the current token
+      responses:
+        '200': { description: Token revoked }
+        '403': { description: Current authentication is not a personal token }
+  /me:
+    get:
+      summary: Current scoped user
+      responses:
+        '200': { description: User profile, content: { application/json: { schema: { $ref: '#/components/schemas/UserEnvelope' } } } }
+        '401': { description: Unauthenticated; JSON even without an Accept header }
+  /clients:
+    get:
+      summary: Visible clients
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated clients, content: { application/json: { schema: { $ref: '#/components/schemas/Paginated' } } } }
+        '403': { description: Not authorized }
+  /areas:
+    get:
+      summary: Visible client areas
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated areas; parent_uuid is stable }
+  /sites:
+    get:
+      summary: Visible sites
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated sites }
+  /sites/{uuid}:
+    get:
+      summary: Site detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Site detail }
+        '404': { description: Not found or inaccessible }
+  /assets:
+    get:
+      summary: Visible assets
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated assets }
+  /assets/{uuid}:
+    get:
+      summary: Asset detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Asset detail }
+        '404': { description: Not found or inaccessible }
+  /service-types:
+    get:
+      summary: Scoped service types and matching groups
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated service types including stable UUIDs }
+  /service-requests:
+    get:
+      summary: Scoped service requests
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated service requests }
+    post:
+      summary: Create a service request
+      parameters: [{ $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject, description]
+              properties:
+                site_uuid: { type: string, format: uuid }
+                site_id: { type: integer, description: Compatibility alias; site_uuid is preferred }
+                asset_uuid: { type: string, format: uuid }
+                asset_id: { type: integer }
+                service_type_uuid: { type: string, format: uuid }
+                subject: { type: string }
+                description: { type: string }
+                priority: { type: string, enum: [emergency, high, normal, low] }
+      responses:
+        '201': { description: Created }
+        '409': { description: Idempotency key payload conflict }
+        '422': { description: Validation or scope error }
+  /service-requests/{uuid}:
+    get:
+      summary: Service request detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Service request }
+        '404': { description: Not found or inaccessible }
+  /work-orders:
+    get:
+      summary: Scoped work orders
+      parameters: [{ $ref: '#/components/parameters/Page' }]
+      responses:
+        '200': { description: Paginated work orders }
+    post:
+      summary: Create a manual work order (staff only)
+      parameters: [{ $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                site_uuid: { type: string, format: uuid }
+                service_type_uuid: { type: string, format: uuid }
+                service_request_uuid: { type: string, format: uuid }
+                asset_uuids: { type: array, items: { type: string, format: uuid } }
+                site_id: { type: integer }
+                service_type_id: { type: integer }
+                asset_ids: { type: array, items: { type: integer } }
+                priority: { type: string, enum: [emergency, high, normal, low] }
+                due_date: { type: string, format: date }
+                description: { type: string }
+                internal_notes: { type: string, description: Staff only }
+      responses:
+        '201': { description: Work order and detailed conflict warnings }
+        '403': { description: Staff permission required }
+        '409': { description: Idempotency key conflict or invalid linked request }
+  /work-orders/{uuid}:
+    get:
+      summary: Work order detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Work order; staff additionally receive work_order_assets (UUIDs, captured template and checklist item UUIDs); clients receive asset_uuids only }
+        '404': { description: Not found or inaccessible }
+  /work-orders/{uuid}/status:
+    patch:
+      summary: Apply an authorized work-order transition
+      parameters: [{ $ref: '#/components/parameters/Uuid' }, { $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [new, scheduled, assigned, in_progress, on_hold, completed, verified, billed, cancelled] }
+                expected_status: { type: string, description: Prevents stale-client transitions }
+                reason: { type: string, description: Required for hold or cancellation }
+      responses:
+        '200': { description: Updated work order }
+        '403': { description: Not authorized }
+        '409': { description: Invalid transition, stale state or dispatch hold }
+  /visits:
+    get:
+      summary: Staff visits
+      responses:
+        '200': { description: Paginated visits }
+  /work-orders/{uuid}/visits:
+    post:
+      summary: Create a visit
+      parameters: [{ $ref: '#/components/parameters/Uuid' }, { $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                notes: { type: string }
+                technician_uuids: { type: array, items: { type: string, format: uuid } }
+      responses:
+        '201': { description: Visit created }
+  /visits/{uuid}/check-in:
+    post:
+      summary: Check in to a visit
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Visit checked in }
+  /visits/{uuid}/check-out:
+    post:
+      summary: Check out of a visit
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Visit checked out }
+  /visits/{uuid}/evidence:
+    post:
+      summary: Upload private evidence
+      parameters: [{ $ref: '#/components/parameters/Uuid' }, { $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, kind]
+              properties:
+                file: { type: string, format: binary }
+                kind: { type: string, enum: [before, after, signature, document] }
+      responses:
+        '201': { description: Attachment metadata and private download URL }
+  /attachments/{uuid}:
+    get:
+      summary: Download private staff evidence
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Authorized file stream }
+        '403': { description: Not authorized }
+        '404': { description: Not found }
+  /schedule-batches:
+    get:
+      summary: Schedule history (authorized staff)
+      responses:
+        '200': { description: Paginated batches }
+    post:
+      summary: Preview or generate a schedule batch
+      parameters: [{ $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode, start, end]
+              properties:
+                mode: { type: string, enum: [preview, generate] }
+                start: { type: string, format: date }
+                end: { type: string, format: date }
+      responses:
+        '201': { description: Batch and counts }
+  /schedule-batches/{uuid}:
+    get:
+      summary: Batch detail including diagnostics
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Batch and candidate items }
+  /conflicts:
+    get:
+      summary: Staff conflict queue
+      responses:
+        '200': { description: Paginated conflicts }
+  /conflicts/{uuid}:
+    get:
+      summary: Conflict detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Conflict comparison and resolution }
+  /conflicts/{uuid}/resolve:
+    post:
+      summary: Resolve a conflict with an audited reason
+      parameters: [{ $ref: '#/components/parameters/Uuid' }, { $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action, reason]
+              properties:
+                action: { type: string, enum: [cancel_generated, reschedule, reassign, keep_both, dismiss] }
+                reason: { type: string }
+                due_date: { type: string, format: date }
+                work_order_uuid: { type: string, format: uuid }
+                technician_uuid: { type: string, format: uuid }
+                starts_at: { type: string, format: date-time }
+                ends_at: { type: string, format: date-time }
+                confirmed: { type: boolean }
+      responses:
+        '200': { description: Resolved conflict }
+        '409': { description: Already resolved or resource collision }
+  /work-order-assets/{uuid}/checklist-answers:
+    post:
+      summary: Answer an exact captured checklist version
+      parameters: [{ $ref: '#/components/parameters/Uuid' }, { $ref: '#/components/parameters/Idempotency' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value]
+              properties:
+                item_uuid: { type: string, format: uuid }
+                item_id: { type: integer }
+                value: { description: Boolean, number or text according to item type }
+      responses:
+        '201': { description: Answer saved }
+  /invoices:
+    get:
+      summary: Authorized invoices
+      responses:
+        '200': { description: Paginated invoices; client managers see their client only }
+  /invoices/{uuid}:
+    get:
+      summary: Invoice detail
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Invoice }
+  /archive:
+    get:
+      summary: Scoped archive index (read only)
+      responses:
+        '200': { description: Paginated index; no private locator exposed }
+  /archive/{uuid}:
+    get:
+      summary: Scoped archived work-order snapshot
+      parameters: [{ $ref: '#/components/parameters/Uuid' }]
+      responses:
+        '200': { description: Read-only snapshot; client payload recursively allowlisted }
+        '404': { description: Not found or inaccessible }
+  /archive/{uuid}/attachments/{attachment}:
+    get:
+      summary: Download a verified private archive evidence copy (staff only)
+      parameters:
+        - { $ref: '#/components/parameters/Uuid' }
+        - { name: attachment, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Authorized private file stream; checksum verified }
+        '403': { description: Staff access required }
+        '404': { description: Not found or inaccessible }
+        '409': { description: Archive file checksum mismatch }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: Sanctum }
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    Uuid:
+      name: uuid
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Idempotency:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Optional retry key, max 128 characters; successful responses replay and changed payloads return 409.
+      schema: { type: string, maxLength: 128 }
+  schemas:
+    User:
+      type: object
+      properties:
+        uuid: { type: string, format: uuid }
+        name: { type: string }
+        email: { type: string, format: email }
+        organization_uuid: { type: string, format: uuid, nullable: true }
+        client_uuid: { type: string, format: uuid, nullable: true }
+        roles: { type: array, items: { type: string } }
+        locale: { type: string }
+    UserEnvelope:
+      type: object
+      properties:
+        data: { $ref: '#/components/schemas/User' }
+    Paginated:
+      type: object
+      properties:
+        data: { type: array, items: { type: object, additionalProperties: true } }
+        links: { type: object, additionalProperties: true }
+        meta: { type: object, additionalProperties: true }

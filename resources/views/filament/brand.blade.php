@@ -1,0 +1,1 @@
+<span class="fs-brand"><span class="fs-brand-mark">FS</span><span class="fs-brand-copy"><strong>Field Service</strong><small>{{ $portal ? 'CLIENT PORTAL' : 'OPERATIONS PLATFORM' }}</small></span></span>
